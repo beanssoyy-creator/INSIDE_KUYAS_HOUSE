@@ -1,10 +1,12 @@
 
-/* ========================================
+/* ==========================================
    INSIDE KUYA'S HOUSE
    PHASE 5 - CSS IMPLEMENTATION
-======================================== */
+========================================== */
+
 
 /* 1. RESET AND BOX SIZING */
+
 *,
 *::before,
 *::after {
@@ -22,193 +24,285 @@ body {
     background-color: #f3f5fa;
     color: #172033;
     line-height: 1.6;
-    padding: 24px;
 }
 
+
 /* 2. TYPOGRAPHY */
-h1, h2, h3 {
+
+h1,
+h2,
+h3 {
     font-family: 'Poppins', sans-serif;
-    color: #172033;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 700;
 }
 
 h2 {
-    font-size: 24px;
-    margin-bottom: 16px;
+    font-size: 21px;
+    margin-bottom: 12px;
 }
 
 h3 {
-    font-size: 19px;
-    margin: 12px 0;
+    font-size: 17px;
+    margin-bottom: 10px;
 }
 
 p {
-    font-size: 14px;
+    font-size: 13px;
     color: #555d6d;
 }
 
-/* 3. HEADER AND NAVIGATION */
+
+/* 3. HEADER */
+
 header {
+    width: 100%;
     background-color: #ffffff;
     border-top: 5px solid #1554c0;
-    border-radius: 10px 10px 0 0;
-    padding: 20px 30px;
+    padding: 18px 7%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
-    width: 100%;
 }
 
-header img {
-    width: 65px;
-    height: auto;
-}
-
-header h1 {
-    font-size: 22px;
-    color: #1554c0;
-    flex: 1;
-}
-
-nav {
+.logo-area {
     display: flex;
     align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.logo-area h1 {
+    color: #1554c0;
+    font-size: 19px;
+}
+
+.logo-area p {
+    font-size: 9px;
+}
+
+
+/* 4. NAVIGATION */
+
+header nav,
+footer nav {
+    display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px;
 }
 
 nav a {
     text-decoration: none;
     color: #172033;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    transition: color 0.3s;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #ef2626;
 }
 
-/* 4. SECTION LAYOUT */
-body > section {
-    background-color: #ffffff;
-    padding: 28px;
+
+/* 5. MAIN LAYOUT */
+
+main {
+    max-width: 1250px;
+    width: 90%;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* 6. HERO SECTION */
+
+.hero {
+    grid-column: 1 / -1;
+    min-height: 280px;
+    padding: 35px;
     border-radius: 10px;
-    width: calc(50% - 12px);
-    margin-bottom: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-}
-
-body {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 12px;
-}
-
-header,
-footer {
-    width: 100%;
-}
-
-/* 5. HOME SECTION */
-#home {
-    width: 100%;
-    min-height: 250px;
+    background: linear-gradient(
+        110deg,
+        #1554c0 0%,
+        #1554c0 35%,
+        #ffd52a 35%,
+        #ffd52a 65%,
+        #ef2626 65%,
+        #ef2626 100%
+    );
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: linear-gradient(120deg, #1554c0, #172033);
-    padding: 45px;
+    align-items: flex-start;
+    gap: 12px;
 }
 
-#home h2,
-#home p {
+.featured-label {
+    background-color: #ffd52a;
+    color: #172033;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hero h2 {
     color: #ffffff;
+    font-size: 30px;
+    text-shadow: 1px 1px 3px #172033;
 }
 
-#home h2 {
-    font-size: 32px;
+.hero p {
+    color: #ffffff;
+    max-width: 550px;
+    text-shadow: 1px 1px 3px #172033;
 }
 
-#home p {
-    max-width: 650px;
+.explore-button {
+    background-color: #ef2626;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
-/* 6. FEATURED ARTICLE */
-body > section:nth-of-type(2) {
-    width: 100%;
+
+/* 7. FEATURED ARTICLE */
+
+.featured-section {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
     display: grid;
     grid-template-columns: 1fr 1.5fr;
     gap: 15px 25px;
     align-items: center;
 }
 
-body > section:nth-of-type(2) h2 {
+.featured-section h2 {
     grid-column: 1 / -1;
-}
-
-body > section:nth-of-type(2) img {
-    grid-column: 1;
-    grid-row: 2 / 5;
-}
-
-/* 7. SECTION IMAGES */
-section img {
-    display: block;
-    max-width: 100%;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    object-fit: cover;
-}
-
-/* 8. SECTION HEADINGS */
-section h2 {
     color: #1554c0;
-    border-bottom: 2px solid #ffd52a;
-    padding-bottom: 10px;
 }
 
-section h3 {
-    color: #172033;
+.featured-section img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
-section p {
+.article-content p {
     margin-bottom: 12px;
 }
 
-/* 9. ABOUT SECTION */
-#about {
-    width: 100%;
+
+/* 8. BLOG CARDS */
+
+.blog-card {
     background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
 }
 
-/* 10. FOOTER */
-footer {
-    background-color: #172033;
-    color: #ffffff;
-    text-align: center;
-    padding: 25px;
-    border-radius: 10px;
+.blog-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.blog-card h2 {
+    color: #1554c0;
+    font-size: 16px;
     margin-top: 10px;
 }
 
-footer p {
-    color: #ffffff;
-    font-size: 12px;
-    margin: 5px 0;
+.blog-card h3 {
+    color: #172033;
 }
 
-/* 11. RESPONSIVE DESIGN */
+.blog-card p {
+    margin-top: 5px;
+}
 
-/* Mobile: 390px */
+.category-label {
+    align-self: flex-start;
+    background-color: #fff3bd;
+    color: #172033;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+/* 9. ABOUT SECTION */
+
+.about-section {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.about-section h2 {
+    color: #1554c0;
+    border-bottom: 2px solid #ffd52a;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    margin-bottom: 12px;
+}
+
+
+/* 10. FOOTER */
+
+footer {
+    background-color: #ffffff;
+    border-top: 3px solid #1554c0;
+    padding: 25px 7%;
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+footer nav {
+    justify-content: center;
+    margin-top: 12px;
+}
+
+
+/* 11. MOBILE RESPONSIVENESS */
+
 @media screen and (max-width: 600px) {
 
     body {
-        padding: 10px;
-        gap: 0;
+        width: 100%;
     }
 
     header {
@@ -217,72 +311,92 @@ footer p {
         text-align: center;
     }
 
-    header img {
-        width: 50px;
-    }
-
-    header h1 {
-        font-size: 18px;
-        flex-basis: 70%;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    body > section {
-        width: 100%;
-        padding: 20px;
-        margin-bottom: 15px;
-    }
-
-    #home {
-        min-height: 220px;
-        padding: 25px;
-    }
-
-    #home h2 {
-        font-size: 23px;
-    }
-
-    body > section:nth-of-type(2) {
-        display: flex;
+    .logo-area {
         flex-direction: column;
-        align-items: stretch;
+        gap: 5px;
     }
 
-    section h2 {
-        font-size: 20px;
-    }
-
-    section h3 {
+    .logo-area h1 {
         font-size: 17px;
     }
 
-    section p {
-        font-size: 13px;
+    header nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    main {
+        width: 92%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 15px auto;
+    }
+
+    .hero {
+        grid-column: 1;
+        min-height: 240px;
+        padding: 22px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .featured-section {
+        grid-column: 1;
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .featured-section h2 {
+        grid-column: 1;
+    }
+
+    .featured-section img {
+        height: 190px;
+    }
+
+    .blog-card {
+        padding: 17px;
+    }
+
+    .blog-card img {
+        height: 190px;
+    }
+
+    .about-section {
+        grid-column: 1;
+        padding: 20px;
     }
 
     footer {
-        padding: 20px 10px;
+        padding: 20px 12px;
+    }
+
+    footer nav {
+        gap: 12px;
     }
 }
 
-/* 12. DESKTOP: 1440px */
+
+/* 12. DESKTOP RESPONSIVENESS */
+
 @media screen and (min-width: 1200px) {
 
-    body {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 30px 70px;
+    main {
+        max-width: 1250px;
     }
 
-    #home {
-        min-height: 280px;
+    .hero {
+        min-height: 300px;
     }
+
 }
